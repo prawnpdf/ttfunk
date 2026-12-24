@@ -124,6 +124,25 @@ describe 'subsetting' do # rubocop: disable RSpec/DescribeClass
     end
   end
 
+  it 'can be encoded again after adding characters' do
+    fonts = [test_font('DejaVuSans'), test_font('ComicJens-Regular', :otf)]
+    encodings = %i[unicode unicode_8bit mac_roman]
+
+    fonts.product(encodings).each do |path, encoding|
+      font = TTFunk::File.open(path)
+      subset = TTFunk::Subset.for(font, encoding)
+      subset.use(97)
+      subset.encode
+      subset.use(98)
+
+      new_subset = TTFunk::Subset.for(font, encoding)
+      new_subset.use(97)
+      new_subset.use(98)
+
+      expect(subset.encode).to eq(new_subset.encode)
+    end
+  end
+
   it 'maps final code 0xFFFF to glyph 0 in generated type 4 cmap' do
     font = TTFunk::File.open(test_font('DejaVuSans'))
 

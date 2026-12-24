@@ -61,6 +61,12 @@ module TTFunk
       # @param options [Hash]
       # @return [String]
       def encode(options = {})
+        # Characters may have been added since the last time.
+        @new_cmap_table = nil
+        @glyphs = nil
+        @old_to_new_glyph = nil
+        @new_to_old_glyph = nil
+
         encoder_klass.new(original, self, options).encode
       end
 
