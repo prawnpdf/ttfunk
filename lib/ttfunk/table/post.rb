@@ -106,7 +106,7 @@ module TTFunk
           if position
             index << position
           else
-            index << (257 + strings.length)
+            index << (258 + strings.length)
             strings << post_glyph
           end
         end
