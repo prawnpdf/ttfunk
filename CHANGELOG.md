@@ -18,6 +18,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
   Thomas Dy
 
+* Glyph names in the `post` table of subset fonts
+
+  The index of every glyph name outside of the standard Macintosh set was one
+  too low, so these glyphs got the name of the one before them.
+
+  Vikash Agarwal
+
 ## [1.8.0][] - 2024-03-05
 
 ### Fixed

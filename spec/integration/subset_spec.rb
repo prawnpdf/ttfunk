@@ -49,6 +49,18 @@ describe 'subsetting' do # rubocop: disable RSpec/DescribeClass
     expect { subset.encode }.to raise_error(/Space glyph .* must be included/)
   end
 
+  it 'keeps the glyph names' do
+    font = TTFunk::File.open(test_font('DejaVuSans'))
+    subset = TTFunk::Subset.for(font, :unicode)
+    codes = 'AЖα☃'.codepoints
+    codes.each { |code| subset.use(code) }
+    new_font = TTFunk::File.new(subset.encode)
+
+    glyph_ids = codes.map { |code| new_font.cmap.unicode.first[code] }
+    names = glyph_ids.map { |glyph_id| new_font.postscript.glyph_for(glyph_id) }
+    expect(names).to eq(%w[A uni0416 alpha uni2603])
+  end
+
   it 'changes font names for different subsets' do
     font = TTFunk::File.open(test_font('DejaVuSans'))
 
